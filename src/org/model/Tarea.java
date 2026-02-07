@@ -1,4 +1,4 @@
-package model;
+package org.model;
 
 import java.time.LocalDate;
 
@@ -41,6 +41,9 @@ public class Tarea {
     }
 
     public String toString() {
-        return "Tarea: " + getDescription() + " ---Estado: " + isHecha() + "---" + "\nFecha límite: " + getFechaLimite();
+        String estado = hecha ? "Completada" : "Incompleta";
+        return "Tarea: " + getDescription() +
+                " ---Estado: " + estado +
+                "---" + "\nFecha límite: " + getFechaLimite();
     }
 }

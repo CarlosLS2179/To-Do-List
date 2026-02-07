@@ -1,17 +1,70 @@
-package control;
+package org.control;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import org.model.Tarea;
+import java.time.LocalDate;
+import java.util.Scanner;
+import java.util.ArrayList;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Tarea> listaTareas = new ArrayList<>();
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        Tarea tarea1 = new Tarea("Hacer una Tarea", LocalDate.now().plusDays(1));
+        Tarea tarea2 = new Tarea("Hacer una Lista de Tareas", LocalDate.now().plusDays(7));
+
+        listaTareas.add(tarea1);
+        listaTareas.add(tarea2);
+
+        boolean salir = false;
+        while (!salir) {
+
+            System.out.println("\nMENÚ:\n" + "1. Ver Tareas\n" +
+                    "2. Marcar tarea como completada\n" +
+                    "3. Salir\n" +
+                    "Elija opción (1-3)");
+
+            int opcion = sc.nextInt();
+            sc.nextLine();
+
+
+            if (opcion < 1 || opcion > 3) {
+                System.out.println("Opción no válida");
+            }
+            else if (opcion == 1) {
+                System.out.println("\nTAREAS:");
+                for (int i = 0; i < listaTareas.size(); i++) {
+                    System.out.println((i + 1) + ". " + listaTareas.get(i) + "\n");
+                }
+            }
+            else if (opcion == 2) {
+                System.out.print("Elija Tarea (1-2): ");
+                int seleccion = sc.nextInt();
+                sc.nextLine();
+
+                while (seleccion < 1 || seleccion > listaTareas.size()) {
+                    System.out.println("Opción no válida");
+                    System.out.print("Elija Tarea (1-2): ");
+                    seleccion = sc.nextInt();
+                    sc.nextLine();
+                }
+
+                System.out.println(listaTareas.get(seleccion - 1) + "\n" + "¿Completar? Y/N");
+                String YesNo = sc.nextLine();
+                if (YesNo.equalsIgnoreCase("y")) {
+                    listaTareas.get(seleccion - 1).marcarHecha();
+                    System.out.println("Tarea completada\n" + listaTareas.get(seleccion - 1) + "\n");
+                }
+
+                if (YesNo.equalsIgnoreCase("n")) {
+                    System.out.println("");
+                }
+            }
+            else if (opcion == 3) {
+                salir = true;
+            }
         }
+
+        sc.close();
     }
 }
