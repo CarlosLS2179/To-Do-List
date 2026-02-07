@@ -10,8 +10,8 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         ArrayList<Tarea> listaTareas = new ArrayList<>();
 
-        Tarea tarea1 = new Tarea("Hacer una Tarea", LocalDate.now().plusDays(1));
-        Tarea tarea2 = new Tarea("Hacer una Lista de Tareas", LocalDate.now().plusDays(7));
+        Tarea tarea1 = new Tarea("Poner el lavavajillas", LocalDate.now().plusDays(10000));
+        Tarea tarea2 = new Tarea("Limpiar el cuarto", LocalDate.now().plusDays(20000));
 
         listaTareas.add(tarea1);
         listaTareas.add(tarea2);
