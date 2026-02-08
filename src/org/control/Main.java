@@ -10,41 +10,68 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         ArrayList<Tarea> listaTareas = new ArrayList<>();
 
-        Tarea tarea1 = new Tarea("Poner el lavavajillas", LocalDate.now().plusDays(10000));
-        Tarea tarea2 = new Tarea("Limpiar el cuarto", LocalDate.now().plusDays(20000));
-
-        listaTareas.add(tarea1);
-        listaTareas.add(tarea2);
-
         boolean salir = false;
         while (!salir) {
 
-            System.out.println("\nMENÚ:\n" + "1. Ver Tareas\n" +
-                    "2. Marcar tarea como completada\n" +
-                    "3. Salir\n" +
-                    "Elija opción (1-3)");
+            System.out.print("\nMENÚ:\n" + "1. Ver Tareas\n" +
+                    "2. Crear Tarea\n" +
+                    "3. Eliminar Tarea\n" +
+                    "4. Marcar tarea como completada\n" +
+                    "5. Salir\n" +
+                    "Elija opción (1-5): ");
 
             int opcion = sc.nextInt();
             sc.nextLine();
 
 
-            if (opcion < 1 || opcion > 3) {
-                System.out.println("Opción no válida");
+            if (opcion < 1 || opcion > 5) {
+                System.out.println("Opción no válida.");
             }
             else if (opcion == 1) {
-                System.out.println("\nTAREAS:");
-                for (int i = 0; i < listaTareas.size(); i++) {
-                    System.out.println((i + 1) + ". " + listaTareas.get(i) + "\n");
+                if (listaTareas.size() != 0) {
+                    System.out.println("\nTAREAS:");
+                    for (int i = 0; i < listaTareas.size(); i++) {
+                        System.out.println((i + 1) + ". " + listaTareas.get(i) + "\n");
+                    }
+                } else {
+                    System.out.println("Sin tareas pendientes.");
                 }
             }
             else if (opcion == 2) {
-                System.out.print("Elija Tarea (1-2): ");
+
+                System.out.println("Describa la tarea: ");
+                String descripcion = sc.nextLine();
+                System.out.println("Días para completarla: ");
+                int dias = sc.nextInt();
+                LocalDate fecha= LocalDate.now().plusDays(dias);
+
+                Tarea tarea = new Tarea(descripcion, fecha);
+
+                listaTareas.add(tarea);
+            }
+            else if (opcion == 3) {
+                if (listaTareas.size() != 0) {
+                    System.out.println("\nTAREAS:");
+                    for (int i = 0; i < listaTareas.size(); i++) {
+                        System.out.println((i + 1) + ". " + listaTareas.get(i) + "\n");
+                    }
+                    System.out.println("Elija tarea a eliminar (1-" + listaTareas.size() + ")");
+                    int tareaEliminada = sc.nextInt();
+                    sc.nextLine();
+
+                    if (tareaEliminada >= 1 || tareaEliminada <= listaTareas.size()) {
+                        listaTareas.remove(tareaEliminada-1);
+                    }
+                }
+            }
+            else if (opcion == 4) {
+                System.out.print("Elija Tarea (1-" + listaTareas.size() + "): ");
                 int seleccion = sc.nextInt();
                 sc.nextLine();
 
                 while (seleccion < 1 || seleccion > listaTareas.size()) {
                     System.out.println("Opción no válida");
-                    System.out.print("Elija Tarea (1-2): ");
+                    System.out.print("Elija Tarea (1-" + listaTareas.size() + "): ");
                     seleccion = sc.nextInt();
                     sc.nextLine();
                 }
@@ -60,7 +87,7 @@ public class Main {
                     System.out.println("");
                 }
             }
-            else if (opcion == 3) {
+            else if (opcion == 5) {
                 salir = true;
             }
         }
