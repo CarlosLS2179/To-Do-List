@@ -59,8 +59,11 @@ public class Main {
                     int tareaEliminada = sc.nextInt();
                     sc.nextLine();
 
-                    if (tareaEliminada >= 1 || tareaEliminada <= listaTareas.size()) {
-                        listaTareas.remove(tareaEliminada-1);
+                    if (tareaEliminada >= 1 && tareaEliminada <= listaTareas.size()) {
+                        listaTareas.remove(tareaEliminada - 1);
+                        System.out.println("Tarea eliminada correctamente.");
+                    } else {
+                        System.out.println("Número de tarea no válido.");
                     }
                 }
             }
@@ -68,6 +71,11 @@ public class Main {
                 System.out.print("Elija Tarea (1-" + listaTareas.size() + "): ");
                 int seleccion = sc.nextInt();
                 sc.nextLine();
+
+                if (listaTareas.size() == 0) {
+                    System.out.println("No hay tareas para completar.");
+                    continue;
+                }
 
                 while (seleccion < 1 || seleccion > listaTareas.size()) {
                     System.out.println("Opción no válida");
